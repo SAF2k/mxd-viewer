@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply border-slate-200 dark:border-slate-800;
+  }
+
+  body {
+    @apply bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-600;
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-cyan-500/50 ring-offset-2 ring-offset-white dark:ring-offset-slate-950;
+  }
+}
+
+@layer utilities {
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ── Prose overrides ── */
+.prose {
+  /* Heading anchor links */
+  h1 a, h2 a, h3 a, h4 a {
+    @apply text-inherit no-underline hover:no-underline;
+  }
+
+  /* Code inline */
+  :not(pre) > code {
+    @apply px-1.5 py-0.5 rounded text-[0.84em] font-mono
+      bg-slate-100 dark:bg-slate-800
+      text-slate-800 dark:text-slate-200
+      border border-slate-200 dark:border-slate-700/60;
+    font-weight: 400;
+  }
+
+  /* Keyboard tags */
+  kbd {
+    @apply px-1.5 py-0.5 text-xs font-mono rounded border
+      bg-slate-100 dark:bg-slate-800
+      border-slate-300 dark:border-slate-600
+      text-slate-700 dark:text-slate-300
+      shadow-sm;
+  }
+
+  /* Details/summary */
+  details {
+    @apply border border-slate-200 dark:border-slate-700/60 rounded-lg px-4 py-3 my-4;
+  }
+  details > summary {
+    @apply font-semibold cursor-pointer text-slate-700 dark:text-slate-300 list-none;
+  }
+  details > summary::marker,
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] > summary {
+    @apply mb-3;
+  }
+}
+
+/* ── Print styles ── */
+@media print {
+  body {
+    @apply text-black bg-white;
+  }
+  pre, code {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .prose pre {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+  }
+  a[href]::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+}
